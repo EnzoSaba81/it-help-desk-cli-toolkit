@@ -1,17 +1,17 @@
-# Entorno virtual
+# virtual environments
 venv/
 .venv/
 env/
 
-# Archivos compilados de Python
+# Compiled Python files
 __pycache__/
 *.py[cod]
 *$py.class
 
-# Cache de pytest (lo usaremos más adelante)
+# Cache for pytest 
 .pytest_cache/
 
-# Variables de entorno y secretos
+# Environment variables and secrets
 .env
 .env.local
 *.pem
@@ -29,7 +29,7 @@ coverage.xml
 #   can be found at https://github.com/github/gitignore/blob/main/Global/VisualStudioCode.gitignore
 #   and can be added to the global gitignore or merged into this file. However, if you prefer, you
 #   could uncomment the following to ignore the entire vscode folder
-# .vscode/
+.vscode/
 # Temporary file for partial code execution
 tempCodeRunnerFile.py
 
@@ -47,7 +47,7 @@ ehthumbs_vista.db
 desktop.ini
 $RECYCLE.BIN/
 
-# Empaquetado y distribución de Python
+# Packaging and distribution for Python
 build/
 develop-eggs/
 dist/
