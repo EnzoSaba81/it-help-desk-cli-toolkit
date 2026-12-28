@@ -34,7 +34,11 @@ def resolve_domain(domain):
 
 def ping_host(host):
     """returns True if the host is reachable, False otherwise"""
-    result = subprocess.run(["ping", "-c", "2", host], capture_output=True)
+    if get_os_name() == "Windows":
+        command = ["ping", "-n", "2", host]
+    else:
+        command = ["ping", "-c", "2", host]
+    result = subprocess.run(command, capture_output=True)
     return result.returncode == 0
 
 
