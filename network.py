@@ -23,6 +23,14 @@ def get_local_ip():
     s.close()
     return ip
 
+def resolve_domain(domain):
+    """returns the IP address of a given domain name"""
+    try:
+        ip = socket.gethostbyname(domain)
+    except socket.gaierror:
+        ip = None
+    return ip
+
 
 if __name__ == "__main__":
     print(f"Hostname: {get_hostname()}")
@@ -32,3 +40,9 @@ if __name__ == "__main__":
         print("Unable to determine local IP address")
     else:
         print(f"Local IP address: {ip}")
+    domain = "google.com"
+    domain_ip = resolve_domain(domain)
+    if domain_ip is None:
+        print(f"Unable to resolve domain: {domain}")
+    else:
+        print(f"IP address of {domain}: {domain_ip}")
