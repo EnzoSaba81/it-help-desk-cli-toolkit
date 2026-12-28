@@ -1,5 +1,6 @@
 import platform
 import socket
+import subprocess
 
 
 def get_os_name():
@@ -31,6 +32,12 @@ def resolve_domain(domain):
         ip = None
     return ip
 
+def ping_host(host):
+    """returns True if the host is reachable, False otherwise"""
+    result = subprocess.run(["ping", "-c", "2", host], capture_output=True)
+    return result.returncode == 0
+
+
 
 if __name__ == "__main__":
     print(f"Hostname: {get_hostname()}")
@@ -46,3 +53,8 @@ if __name__ == "__main__":
         print(f"Unable to resolve domain: {domain}")
     else:
         print(f"IP address of {domain}: {domain_ip}")
+    host = "8.8.8.8"
+    if ping_host(host):
+        print(f"{host} is reachable")
+    else:
+        print(f"{host} is not reachable")
