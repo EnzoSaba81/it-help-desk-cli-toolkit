@@ -1,0 +1,56 @@
+# IT Help Desk CLI Toolkit
+
+Command-line tool that runs basic network checks to help diagnose common connection problems.
+
+> **Status:** work in progress.
+
+## Features
+
+- Shows the hostname and operating system.
+- Shows the local IP address.
+- Resolves a domain name to check that DNS is working.
+- Pings a host to check connectivity (Windows and Linux).
+
+## Requirements
+
+- Python 3
+- The `ping` command available on the system
+
+No external Python libraries are needed.
+
+## Usage
+
+```bash
+git clone https://github.com/EnzoSaba81/it-help-desk-cli-toolkit.git
+cd it-help-desk-cli-toolkit
+python network.py
+```
+
+Example output (values will vary):
+
+```text
+Hostname: my-pc
+Operating System: Linux
+Local IP address: 192.168.1.10
+IP address of google.com: 142.250.0.100
+8.8.8.8 is reachable
+```
+
+## How to Read the Results
+
+| Result | Possible cause |
+|---|---|
+| No local IP address | The computer is not connected to a network |
+| Host reachable, but domain not resolved | DNS problem |
+| Local IP found, but host not reachable | Router, internet or firewall problem |
+
+## Roadmap
+
+- [ ] Choose the domain with `--domain`
+- [ ] Choose the host with `--host`
+
+## Author
+
+**Enzo Saba**, Computer Science Student at Universidad de la República (Udelar).
+
+- GitHub: [@EnzoSaba81](https://github.com/EnzoSaba81)
