@@ -2,7 +2,7 @@
 
 Command-line tool that runs basic network checks to help diagnose common connection problems.
 
-> **Status:**  version 1 complete. See the roadmap for next steps..
+> **Status:** version 1 complete. See the roadmap for next steps.
 
 ## Features
 
@@ -58,7 +58,7 @@ Diagnostic report: Network connection is available and the domain can be resolve
 |---|---|
 | No local IP address | The computer is not connected to a network |
 | Host reachable, but domain not resolved | DNS problem or misspelled domain |
-| Local IP found, but host not reachable | Router, internet or firewall problem |
+| Local IP found, but host not reachable | Wi-Fi, router, internet or firewall problem |
 
 ## Roadmap
 
