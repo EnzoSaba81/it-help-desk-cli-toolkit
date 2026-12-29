@@ -57,7 +57,7 @@ def get_diagnostic(local_ip,domain_ip, reachable):
         return "Network connection is available and the domain can be resolved"
     if domain_ip is not None:
         return "Network connection is available, but the host is not reachable"
-    return "Network connection is available, but the host is not reachable and the domain cannot be resolved"
+    return "Host and domain are not reachable. Check the Wi-Fi, cable or router"
 
 
 
