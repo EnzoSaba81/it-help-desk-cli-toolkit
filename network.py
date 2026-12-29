@@ -1,6 +1,8 @@
 import platform
 import socket
 import subprocess
+import argparse
+
 
 
 def get_os_name():
@@ -44,6 +46,10 @@ def ping_host(host):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Basic network diagnostics")
+    parser.add_argument("--domain", default="google.com", help="domain to resolve")
+    parser.add_argument("--host", default="8.8.8.8", help="host to ping")
+    args = parser.parse_args()
     print(f"Hostname: {get_hostname()}")
     print(f"Operating System: {get_os_name()}")
     ip = get_local_ip()
@@ -51,13 +57,13 @@ if __name__ == "__main__":
         print("Unable to determine local IP address")
     else:
         print(f"Local IP address: {ip}")
-    domain = "google.com"
+    domain = args.domain
     domain_ip = resolve_domain(domain)
     if domain_ip is None:
         print(f"Unable to resolve domain: {domain}")
     else:
         print(f"IP address of {domain}: {domain_ip}")
-    host = "8.8.8.8"
+    host = args.host
     if ping_host(host):
         print(f"{host} is reachable")
     else:
