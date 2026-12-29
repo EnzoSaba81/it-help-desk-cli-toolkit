@@ -4,7 +4,6 @@ import subprocess
 import argparse
 
 
-
 def get_os_name():
     """returns the name of the operating system"""
     return platform.system()
@@ -26,6 +25,7 @@ def get_local_ip():
     s.close()
     return ip
 
+
 def resolve_domain(domain):
     """returns the IP address of a given domain name"""
     try:
@@ -33,6 +33,7 @@ def resolve_domain(domain):
     except socket.gaierror:
         ip = None
     return ip
+
 
 def ping_host(host):
     """returns True if the host is reachable, False otherwise"""
@@ -47,7 +48,7 @@ def ping_host(host):
     return result.returncode == 0
 
 
-def get_diagnostic(local_ip,domain_ip, reachable):
+def get_diagnostic(local_ip, domain_ip, reachable):
     """returns a diagnostic report of the machine"""
     if local_ip is None:
         return "No network connection"
@@ -58,7 +59,6 @@ def get_diagnostic(local_ip,domain_ip, reachable):
     if domain_ip is not None:
         return "Network connection is available, but the host is not reachable"
     return "Host and domain are not reachable. Check the Wi-Fi, cable or router"
-
 
 
 if __name__ == "__main__":
