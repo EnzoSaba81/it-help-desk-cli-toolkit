@@ -13,7 +13,7 @@ Command-line tool that runs basic network checks to help diagnose common connect
 - Lets you choose the domain and host from the command line.
 - Prints a diagnostic report based on the results.
 
-Tested on Linux. Windows is supported in the code but has not been tested yet.
+Tested on Linux and Windows. On Windows, the local IP address may still be shown after disconnecting from Wi-Fi.
 
 ## Requirements
 
@@ -62,7 +62,6 @@ Diagnostic report: Network connection is available and the domain can be resolve
 
 ## Roadmap
 
-- [ ] Test on Windows
 - [ ] Add automated tests with pytest
 
 ## Author
