@@ -2,14 +2,18 @@
 
 Command-line tool that runs basic network checks to help diagnose common connection problems.
 
-> **Status:** work in progress.
+> **Status:**  version 1 complete. See the roadmap for next steps..
 
 ## Features
 
 - Shows the hostname and operating system.
 - Shows the local IP address.
 - Resolves a domain name to check that DNS is working.
-- Pings a host to check connectivity (Windows and Linux).
+- Pings a host to check connectivity.
+- Lets you choose the domain and host from the command line.
+- Prints a diagnostic report based on the results.
+
+Tested on Linux. Windows is supported in the code but has not been tested yet.
 
 ## Requirements
 
@@ -26,6 +30,17 @@ cd it-help-desk-cli-toolkit
 python network.py
 ```
 
+Optional arguments:
+
+| Option | Description | Default |
+|---|---|---|
+| `--domain` | Domain to resolve | `google.com` |
+| `--host` | Host to ping | `8.8.8.8` |
+
+```bash
+python network.py --domain example.com --host 1.1.1.1
+```
+
 Example output (values will vary):
 
 ```text
@@ -34,6 +49,7 @@ Operating System: Linux
 Local IP address: 192.168.1.10
 IP address of google.com: 142.250.0.100
 8.8.8.8 is reachable
+Diagnostic report: Network connection is available and the domain can be resolved
 ```
 
 ## How to Read the Results
@@ -41,16 +57,16 @@ IP address of google.com: 142.250.0.100
 | Result | Possible cause |
 |---|---|
 | No local IP address | The computer is not connected to a network |
-| Host reachable, but domain not resolved | DNS problem |
+| Host reachable, but domain not resolved | DNS problem or misspelled domain |
 | Local IP found, but host not reachable | Router, internet or firewall problem |
 
 ## Roadmap
 
-- [ ] Choose the domain with `--domain`
-- [ ] Choose the host with `--host`
+- [ ] Test on Windows
+- [ ] Add automated tests with pytest
 
 ## Author
 
-**Enzo Saba**, Computer Science Student at Universidad de la República (Udelar).
+**Enzo Saba**, Computer Science student at Universidad de la República (Udelar).
 
 - GitHub: [@EnzoSaba81](https://github.com/EnzoSaba81)
