@@ -43,6 +43,18 @@ def ping_host(host):
     result = subprocess.run(command, capture_output=True)
     return result.returncode == 0
 
+def get_diagnostic(local_ip,domain_ip, reachable):
+    """returns a diagnostic report of the machine"""
+    if local_ip is None:
+        return "No network connection"
+    if reachable and domain_ip is None:
+        return "Network connection is available, but the domain cannot be resolved"
+    if reachable:
+        return "Network connection is available and the domain can be resolved"
+    if domain_ip is not None:
+        return "Network connection is available, but the host is not reachable"
+    return "Network connection is available, but the host is not reachable and the domain cannot be resolved"
+
 
 
 if __name__ == "__main__":
@@ -64,7 +76,9 @@ if __name__ == "__main__":
     else:
         print(f"IP address of {domain}: {domain_ip}")
     host = args.host
-    if ping_host(host):
+    reachable = ping_host(host)
+    if reachable:
         print(f"{host} is reachable")
     else:
         print(f"{host} is not reachable")
+    print(f"Diagnostic report: {get_diagnostic(ip, domain_ip, reachable)}")
