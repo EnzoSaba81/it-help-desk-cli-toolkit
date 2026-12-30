@@ -2,7 +2,7 @@
 
 Command-line tool that runs basic network checks to help diagnose common connection problems.
 
-> **Status:** version 1 complete. See the roadmap for next steps.
+> **Status:** version 1 complete. 
 
 ## Features
 
@@ -68,10 +68,6 @@ The tests use [pytest](https://docs.pytest.org/) and do not need an internet con
 pip install pytest
 pytest
 ```
-
-## Roadmap
-
-- [ ] Show all network adapters and their IP addresses
 
 ## Author
 
