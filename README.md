@@ -13,14 +13,14 @@ Command-line tool that runs basic network checks to help diagnose common connect
 - Lets you choose the domain and host from the command line.
 - Prints a diagnostic report based on the results.
 
-Tested on Linux and Windows. On Windows, the local IP address may still be shown after disconnecting from Wi-Fi.
+Tested on Linux and Windows. On Windows, the local IP address may still be shown after disconnecting from Wi-Fi. If a VPN or virtual adapter is active, its IP address may be shown instead.
 
 ## Requirements
 
 - Python 3
 - The `ping` command available on the system
 
-No external Python libraries are needed.
+No external Python libraries are needed to run the tool.
 
 ## Usage
 
@@ -60,9 +60,18 @@ Diagnostic report: Network connection is available and the domain can be resolve
 | Host reachable, but domain not resolved | DNS problem or misspelled domain |
 | Local IP found, but host not reachable | Wi-Fi, router, internet or firewall problem |
 
+## Running the Tests
+
+The tests use [pytest](https://docs.pytest.org/) and do not need an internet connection.
+
+```bash
+pip install pytest
+pytest
+```
+
 ## Roadmap
 
-- [ ] Add automated tests with pytest
+- [ ] Show all network adapters and their IP addresses
 
 ## Author
 
