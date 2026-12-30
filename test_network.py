@@ -1,4 +1,5 @@
-from network import get_diagnostic
+import socket
+from network import get_diagnostic, resolve_domain
 
 
 def test_no_network():
@@ -23,7 +24,23 @@ def test_all_ok():
 
 
 def test_nothing_reachable():
-    result = get_diagnostic("192.168.1.12 ", None, False)
+    result = get_diagnostic("192.168.1.12", None, False)
     assert (
         result == "Host and domain are not reachable. Check the Wi-Fi, cable or router"
     )
+
+
+def test_resolve_domain_ok(monkeypatch):
+    def fake_lookup(domain):
+        return "1.2.3.4"
+
+    monkeypatch.setattr("socket.gethostbyname", fake_lookup)
+    assert resolve_domain("example.com") == "1.2.3.4"
+
+
+def test_resolve_domain_fails(monkeypatch):
+    def fake_lookup(domain):
+        raise socket.gaierror
+
+    monkeypatch.setattr("socket.gethostbyname", fake_lookup)
+    assert resolve_domain("example.com") is None
